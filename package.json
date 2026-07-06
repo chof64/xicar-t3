@@ -14,7 +14,7 @@
     "db:generate": "turbo run db:generate --filter=@xicar/api-service",
     "db:migrate": "turbo run db:migrate --filter=@xicar/api-service",
     "db:push": "turbo run db:push --filter=@xicar/api-service",
-    "db:studio": "turbo run db:studio --filter=@xicar/api-service",
+    "db:studio": "turbo run db:studio --filter=@xicar/api-service"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.2",

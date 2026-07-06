@@ -55,6 +55,10 @@ All commands run from the repo root.
 - The app is fully static and client-only. Mark interactive pages `"use client"` and wrap `useSuspenseQuery` consumers in `<Suspense>`.
 - Use `import { api } from "~/trpc/react"` everywhere — there is no RSC tRPC client in this workspace.
 
+### New shadcn component
+- Run `pnpm dlx shadcn@latest add <component>` from `apps/app/`. Output lands in `src/components/ui/` per `apps/app/components.json` (style `base-luma`, `baseColor: neutral`, theme `emerald`, font `inter`, icons `lucide`).
+- The `cn()` helper at `apps/app/src/lib/utils.ts` is the canonical class-merge utility for shadcn-generated components.
+
 ### New database table
 - Edit `services/api/src/db/schema.ts`. **Prefix the SQL table name with `xicar-t3_`** (the Drizzle config filters on this prefix).
 - Run `pnpm db:push` (dev) or `pnpm db:generate && pnpm db:migrate` (prod).

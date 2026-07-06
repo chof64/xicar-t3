@@ -17,14 +17,19 @@ src/
 │   │   ├── auth-buttons.tsx    # Client component: sign-in / sign-out (useSession)
 │   │   └── post.tsx            # Client component: greeting + latest post + create
 │   └── globals.css             # (Tailwind) — kept under src/styles/
+├── components/
+│   └── ui/                     # shadcn-generated UI primitives (added via `pnpm dlx shadcn add`)
 ├── trpc/
 │   ├── query-client.ts         # React Query factory (SuperJSON)
 │   └── react.tsx               # "use client" tRPC provider (httpBatchLink)
 ├── lib/
-│   └── auth-client.ts          # Better Auth React client (baseURL = NEXT_PUBLIC_API_URL)
-├── styles/globals.css          # Tailwind entrypoint
+│   ├── auth-client.ts          # Better Auth React client (baseURL = NEXT_PUBLIC_API_URL)
+│   └── utils.ts                # shadcn `cn()` helper (clsx + tailwind-merge)
+├── styles/globals.css          # Tailwind entrypoint (+ shadcn design tokens)
 └── env.ts                      # @t3-oss/env-nextjs (client: NEXT_PUBLIC_API_URL)
 ```
+
+Top-level: `components.json` (shadcn config — `style: base-luma`, `baseColor: neutral`, `theme: emerald`, `font: inter`, `iconLibrary: lucide`).
 
 ## Conventions
 
@@ -63,6 +68,11 @@ Never import `better-auth` directly to talk to the API — always go through `au
 ### A new tRPC procedure consumer
 - Client: `api.<router>.<proc>.useQuery(...)` / `.useSuspenseQuery(...)` / `.useMutation(...)` — types come from `AppRouter` automatically.
 - The single client lives at `~/trpc/react`. Don't add an RSC twin — this workspace is static.
+
+### A new shadcn component
+- Run `pnpm dlx shadcn@latest add <component>` from `apps/app/`. Files land in `src/components/ui/` (alias `~/components/ui`) per `components.json`. Generated code is `"use client"` and works under static export.
+- The preset is `base-luma` (luma style, neutral base, emerald primary, Inter font, lucide icons). To switch theme or font only, use `pnpm dlx shadcn@latest apply b2D0xPGVM --only theme,font` from `apps/app/`.
+- Style helper: `import { cn } from "~/lib/utils"` for conditional class merging.
 
 ## Static export caveats
 
