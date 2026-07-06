@@ -15,7 +15,7 @@ app.use(
 	cors({
 		origin: env.CORS_ORIGINS,
 		credentials: true,
-		allowHeaders: ["Content-Type", "Authorization"],
+		allowHeaders: ["Content-Type", "Authorization", "x-trpc-source"],
 		exposeHeaders: ["Set-Cookie"],
 		allowMethods: ["GET", "POST", "OPTIONS"],
 	}),

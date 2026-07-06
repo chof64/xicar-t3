@@ -25,7 +25,7 @@ export function AuthButtons() {
 					setPending(true);
 					await authClient.signIn.social({
 						provider: "google",
-						callbackURL: "/",
+						callbackURL: `${window.location.origin}/`,
 					});
 					setPending(false);
 				}}
