@@ -23,7 +23,7 @@ A T3 Stack monorepo split into a backend service and a frontend app.
 
 - Node.js >= 20
 - pnpm 11 (`npm i -g pnpm`)
-- A GitHub OAuth app — **set the callback URL to** `http://localhost:4000/api/auth/callback/github`
+- A Google OAuth Web application client — **set the authorized redirect URI to** `http://localhost:4000/api/auth/callback/google`
 
 ## Quick start
 

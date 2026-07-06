@@ -24,14 +24,14 @@ export function AuthButtons() {
 				onClick={async () => {
 					setPending(true);
 					await authClient.signIn.social({
-						provider: "github",
+						provider: "google",
 						callbackURL: "/",
 					});
 					setPending(false);
 				}}
 				type="button"
 			>
-				Sign in with Github
+				Sign in with Google
 			</button>
 		);
 	}

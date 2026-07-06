@@ -48,7 +48,7 @@ const create = api.post.create.useMutation();
 
 ## Auth usage
 
-- `authClient` from `~/lib/auth-client`. Examples: `authClient.signIn.social({ provider: "github", callbackURL: "/" })`, `authClient.signOut()`, `authClient.useSession()`.
+- `authClient` from `~/lib/auth-client`. Examples: `authClient.signIn.social({ provider: "google", callbackURL: "/" })`, `authClient.signOut()`, `authClient.useSession()`.
 - Use `authClient.useSession()` for the current session — it returns `{ data, isPending, error, refetch }`. No SSR/RSC equivalent exists; render a loading state while `isPending`.
 
 Never import `better-auth` directly to talk to the API — always go through `authClient`.

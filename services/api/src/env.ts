@@ -16,8 +16,8 @@ export const env = createEnv({
 	server: {
 		BETTER_AUTH_SECRET: z.string().min(1),
 		BETTER_AUTH_URL: z.string().url(),
-		BETTER_AUTH_GITHUB_CLIENT_ID: z.string(),
-		BETTER_AUTH_GITHUB_CLIENT_SECRET: z.string(),
+		BETTER_AUTH_GOOGLE_CLIENT_ID: z.string(),
+		BETTER_AUTH_GOOGLE_CLIENT_SECRET: z.string(),
 		DATABASE_URL: z.string().url(),
 		TRUSTED_ORIGINS: csv(),
 		CORS_ORIGINS: csv(),

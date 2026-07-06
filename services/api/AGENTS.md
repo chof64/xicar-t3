@@ -11,7 +11,7 @@ src/
 ├── index.ts                    # Hono entry. Mounts /api/health, /api/auth/*, /api/trpc/*
 ├── env.ts                      # @t3-oss/env-core (server-only, csv-typed CORS/TRUSTED_ORIGINS)
 ├── auth/
-│   ├── config.ts               # betterAuth() — drizzleAdapter, GitHub provider, trustedOrigins
+│   ├── config.ts               # betterAuth() — drizzleAdapter, Google provider, trustedOrigins
 │   └── index.ts                # re-export of `auth` and `Session` type
 ├── db/
 │   ├── index.ts                # libSQL client + drizzle (HMR-safe singleton)
@@ -86,7 +86,7 @@ Validated by `@t3-oss/env-core` in `src/env.ts`. The app **will not boot** with 
 | `DATABASE_URL` | libSQL/SQLite connection (e.g. `file:./db.sqlite`) |
 | `BETTER_AUTH_SECRET` | ≥ 32 chars. Generate with `openssl rand -base64 32` |
 | `BETTER_AUTH_URL` | Public URL of this service (e.g. `http://localhost:4000`). Used as `baseURL` and as the prefix for OAuth `redirectURI`. |
-| `BETTER_AUTH_GITHUB_CLIENT_ID` / `_SECRET` | GitHub OAuth credentials |
+| `BETTER_AUTH_GOOGLE_CLIENT_ID` / `_SECRET` | Google OAuth credentials |
 | `TRUSTED_ORIGINS` | CSV. Frontend origins allowed to follow post-auth redirects. Must include the app origin. |
 | `CORS_ORIGINS` | CSV. Origins allowed by Hono CORS. Should match `TRUSTED_ORIGINS` for the local app. |
 | `PORT` | Listen port (default `4000`) |
@@ -94,7 +94,7 @@ Validated by `@t3-oss/env-core` in `src/env.ts`. The app **will not boot** with 
 
 ## Gotchas
 
-- **GitHub OAuth callback URL** is `${BETTER_AUTH_URL}/api/auth/callback/github` (e.g. `http://localhost:4000/api/auth/callback/github`). Update your GitHub OAuth App — the previous `:3000` callback is wrong.
+- **Google OAuth callback URL** is `${BETTER_AUTH_URL}/api/auth/callback/google` (e.g. `http://localhost:4000/api/auth/callback/google`). Update your Google OAuth Client — the previous `:3000` callback is wrong.
 - **CORS preflight** is handled by `cors()` middleware mounted on `"*"`. If you add new headers from the client (e.g. custom auth), add them to `allowHeaders`.
 - **Cookies** are set by Better Auth on the API's origin. The frontend must use `credentials: "include"` on every fetch — already configured in `apps/app/src/trpc/{react,server}.ts`.
 - **Drizzle in dev** uses a global-singleton client to survive HMR (`globalThis.client` trick in `src/db/index.ts`). Don't remove that.

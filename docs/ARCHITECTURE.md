@@ -68,8 +68,8 @@ The frontend's `httpBatchLink` URLs are `${NEXT_PUBLIC_API_URL}/api/trpc` and `$
 | `DATABASE_URL` | yes | libSQL connection (e.g. `file:./db.sqlite`) |
 | `BETTER_AUTH_SECRET` | yes | ≥ 32 chars. Secret used by Better Auth. |
 | `BETTER_AUTH_URL` | yes | Public origin of this service. Used as `baseURL` and as the prefix for OAuth `redirectURI`. |
-| `BETTER_AUTH_GITHUB_CLIENT_ID` | yes | GitHub OAuth client ID |
-| `BETTER_AUTH_GITHUB_CLIENT_SECRET` | yes | GitHub OAuth client secret |
+| `BETTER_AUTH_GOOGLE_CLIENT_ID` | yes | Google OAuth client ID |
+| `BETTER_AUTH_GOOGLE_CLIENT_SECRET` | yes | Google OAuth client secret |
 | `TRUSTED_ORIGINS` | yes (CSV) | Frontend origins allowed to follow post-auth redirects |
 | `CORS_ORIGINS` | yes (CSV) | Origins allowed by Hono CORS middleware |
 | `PORT` | no | Listen port (default `4000`) |
@@ -142,12 +142,12 @@ The single Next.js app handled three responsibilities in one process: UI renderi
 - All page components are client components. The HTML rendered at build time is a static shell with `<Suspense>` fallbacks; data is fetched in the browser after hydration.
 - The session is read via `authClient.useSession()` (Better Auth React) — there is no server-side `getServerSession` helper.
 
-**OAuth round-trip (GitHub):**
+**OAuth round-trip (Google):**
 
-1. User clicks *Sign in with GitHub* → `authClient.signIn.social({ provider: "github", callbackURL: "/" })` (client component in `apps/app/src/app/_components/auth-buttons.tsx`).
+1. User clicks *Sign in with Google* → `authClient.signIn.social({ provider: "google", callbackURL: "/" })` (client component in `apps/app/src/app/_components/auth-buttons.tsx`).
 2. `authClient` POSTs to `${NEXT_PUBLIC_API_URL}/api/auth/sign-in/social` (Better Auth).
-3. Better Auth responds with a `url` pointing to GitHub. The browser follows that URL.
-4. GitHub authenticates and redirects back to `${BETTER_AUTH_URL}/api/auth/callback/github` (handled by `services/api`).
+3. Better Auth responds with a `url` pointing to Google. The browser follows that URL.
+4. Google authenticates and redirects back to `${BETTER_AUTH_URL}/api/auth/callback/google` (handled by `services/api`).
 5. Better Auth creates a session, sets a cookie scoped to `BETTER_AUTH_URL`, and redirects to `callbackURL` (e.g. `/`).
 6. The redirect lands on the static frontend. The session cookie is sent to the API on subsequent tRPC calls; `authClient.useSession()` (client) resolves the user.
 

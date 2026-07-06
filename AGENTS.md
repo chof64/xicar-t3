@@ -67,7 +67,7 @@ All commands run from the repo root.
 
 ## Watch-outs
 
-- **GitHub OAuth callback URL** is `http://localhost:4000/api/auth/callback/github`. Update the GitHub OAuth App's callback setting to match — the frontend's port (3000) is no longer correct post-split.
+- **Google OAuth callback URL** is `http://localhost:4000/api/auth/callback/google`. Update the Google OAuth Client's callback setting to match — the frontend's port (3000) is no longer correct post-split.
 - **Better Auth `baseURL`** (in `services/api/src/auth/config.ts`) and the `BETTER_AUTH_URL` env must agree. The `redirectURI` for providers is derived from `BETTER_AUTH_URL`.
 - **`trustedOrigins`** in Better Auth config must include the frontend origin (`http://localhost:3000`) so post-login redirects aren't rejected.
 - **Cookies** are scoped to the API origin by default. Cross-origin tRPC fetches from the app use `credentials: "include"` (set in `apps/app/src/trpc/react.tsx`).
