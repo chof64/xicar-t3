@@ -1,0 +1,19 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"references": {
+		"xicar-home": {
+			"repository": "Xicar-PH/XicarHome",
+			"branch": "ellie-migrate-xicar-user-01",
+			"description": "Unified Xicar customer/user-facing Flutter app on `ellie-migrate-xicar-user-01`. The running customer-side surface covering the 4-wheels and 2-wheels ride-hailing flows. Part of the existing polyrepo system that this monorepo (`xicar-t3`) is the migration target for — read here for current behavior, features, and contracts that the T3 implementation must match or replace."
+		},
+		"xicar-rider": {
+			"repository": "Xicar-PH/Xicar-Rider",
+			"description": "Xicar rider (driver) Flutter app. The running driver-side surface of the existing polyrepo system that this monorepo (`xicar-t3`) is migrating. Read here for current rider behavior and contracts."
+		},
+		"xicar-server": {
+			"repository": "xicar-app/xicar-server",
+			"branch": "production",
+			"description": "Xicar Laravel backend on `production`. The running backend serving both the 4-wheels and 2-wheels ride-hailing apps. Part of the existing polyrepo system that this monorepo's Hono + tRPC API is the migration target for — read here for current schema, business logic, and endpoints the T3 implementation must match or replace."
+		}
+	}
+}
