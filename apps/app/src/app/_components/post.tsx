@@ -2,9 +2,21 @@
 
 import { useState } from "react";
 
+import { authClient } from "~/lib/auth-client";
 import { api } from "~/trpc/react";
 
+export function Greeting() {
+	const [hello] = api.post.hello.useSuspenseQuery({ text: "from tRPC" });
+	return <p className="text-2xl text-white">{hello.greeting}</p>;
+}
+
 export function LatestPost() {
+	const { data: session } = authClient.useSession();
+	if (!session?.user) return null;
+	return <LatestPostInner />;
+}
+
+function LatestPostInner() {
 	const [latestPost] = api.post.getLatest.useSuspenseQuery();
 
 	const utils = api.useUtils();

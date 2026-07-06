@@ -100,10 +100,8 @@ All Drizzle tables live in `services/api/src/db/schema.ts` and are prefixed `xic
 | AppRouter re-export | `packages/api/src/index.ts` |
 | Next.js root layout | `apps/app/src/app/layout.tsx` |
 | Next.js home page | `apps/app/src/app/page.tsx` |
-| tRPC React provider (client) | `apps/app/src/trpc/react.tsx` |
-| tRPC client (RSC) | `apps/app/src/trpc/server.ts` |
+| tRPC React provider (client-only) | `apps/app/src/trpc/react.tsx` |
 | Better Auth React client | `apps/app/src/lib/auth-client.ts` |
-| Server session helper (RSC) | `apps/app/src/lib/get-server-session.ts` |
 
 ---
 
@@ -138,11 +136,11 @@ The single Next.js app handled three responsibilities in one process: UI renderi
 5. The procedure runs against the `db` from the context.
 6. The result is serialized with `superjson` and returned.
 
-**RSC → API (server component tRPC call):**
+**Static export rendering (`apps/app`):**
 
-1. The server component does `await api.post.hello.query(...)` against the `api` from `~/trpc/server`.
-2. That client uses `httpBatchLink` and `fetch()` with `credentials: "include"` and the forwarded `Cookie` header.
-3. Same downstream path as above.
+- `next.config.js` sets `output: "export"`, so `next build` produces a static `out/` directory.
+- All page components are client components. The HTML rendered at build time is a static shell with `<Suspense>` fallbacks; data is fetched in the browser after hydration.
+- The session is read via `authClient.useSession()` (Better Auth React) — there is no server-side `getServerSession` helper.
 
 **OAuth round-trip (GitHub):**
 
@@ -151,7 +149,7 @@ The single Next.js app handled three responsibilities in one process: UI renderi
 3. Better Auth responds with a `url` pointing to GitHub. The browser follows that URL.
 4. GitHub authenticates and redirects back to `${BETTER_AUTH_URL}/api/auth/callback/github` (handled by `services/api`).
 5. Better Auth creates a session, sets a cookie scoped to `BETTER_AUTH_URL`, and redirects to `callbackURL` (e.g. `/`).
-6. The redirect lands on the frontend. The session cookie is sent to the API on subsequent tRPC calls; `getServerSession` (RSC) or `authClient.getSession` (client) resolves the user.
+6. The redirect lands on the static frontend. The session cookie is sent to the API on subsequent tRPC calls; `authClient.useSession()` (client) resolves the user.
 
 ### Cross-origin considerations
 

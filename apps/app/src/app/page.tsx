@@ -1,18 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { AuthButtons } from "~/app/_components/auth-buttons";
-import { LatestPost } from "~/app/_components/post";
-import { getServerSession } from "~/lib/get-server-session";
-import { api } from "~/trpc/server";
+import { Greeting, LatestPost } from "~/app/_components/post";
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-	const hello = await api.post.hello.query({ text: "from tRPC" });
-	const session = (await getServerSession()) as {
-		user?: { name?: string | null } | null;
-	} | null;
-
+export default function Home() {
 	return (
 		<main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-[#2e026d] to-[#15162c] text-white">
 			<div className="container flex flex-col items-center justify-center gap-12 px-4 py-16">
@@ -44,16 +38,22 @@ export default async function Home() {
 					</Link>
 				</div>
 				<div className="flex flex-col items-center gap-2">
-					<p className="text-2xl text-white">
-						{hello ? hello.greeting : "Loading tRPC query..."}
-					</p>
+					<Suspense
+						fallback={
+							<p className="text-2xl text-white">Loading tRPC query...</p>
+						}
+					>
+						<Greeting />
+					</Suspense>
 
 					<div className="flex flex-col items-center justify-center gap-4">
-						<AuthButtons session={session} />
+						<AuthButtons />
 					</div>
 				</div>
 
-				{session?.user && <LatestPost />}
+				<Suspense fallback={null}>
+					<LatestPost />
+				</Suspense>
 			</div>
 		</main>
 	);

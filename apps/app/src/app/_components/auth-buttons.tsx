@@ -4,11 +4,17 @@ import { useState } from "react";
 
 import { authClient } from "~/lib/auth-client";
 
-export function AuthButtons(props: {
-	session: { user?: { name?: string | null } | null } | null;
-}) {
-	const { session } = props;
+export function AuthButtons() {
+	const { data: session, isPending } = authClient.useSession();
 	const [pending, setPending] = useState(false);
+
+	if (isPending) {
+		return (
+			<p className="text-2xl text-white/60">
+				<span>Loading session...</span>
+			</p>
+		);
+	}
 
 	if (!session) {
 		return (

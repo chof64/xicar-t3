@@ -6,7 +6,7 @@ Practical guide for AI agents (and humans) working in this monorepo.
 
 | Path | Package | Purpose | Port |
 |---|---|---|---|
-| `apps/app/` | `@xicar/app` | Next.js 15 frontend (RSC + client) | 3000 |
+| `apps/app/` | `@xicar/app` | Next.js 15 frontend (static export, client-only) | 3000 |
 | `services/api/` | `@xicar/api-service` | Hono + tRPC + Better Auth + Drizzle backend | 4000 |
 | `packages/api/` | `@xicar/api` | Types-only re-export of `AppRouter` | — |
 
@@ -52,8 +52,8 @@ All commands run from the repo root.
 
 ### New page (frontend)
 - Add a file under `apps/app/src/app/...`.
-- If the page reads cookies (`headers()`) or calls the tRPC client from a server component, mark it `export const dynamic = "force-dynamic"` or wrap interaction in a client component.
-- Use `import { api } from "~/trpc/react"` from client components and `import { api } from "~/trpc/server"` from server components.
+- The app is fully static and client-only. Mark interactive pages `"use client"` and wrap `useSuspenseQuery` consumers in `<Suspense>`.
+- Use `import { api } from "~/trpc/react"` everywhere — there is no RSC tRPC client in this workspace.
 
 ### New database table
 - Edit `services/api/src/db/schema.ts`. **Prefix the SQL table name with `xicar-t3_`** (the Drizzle config filters on this prefix).
@@ -70,7 +70,7 @@ All commands run from the repo root.
 - **GitHub OAuth callback URL** is `http://localhost:4000/api/auth/callback/github`. Update the GitHub OAuth App's callback setting to match — the frontend's port (3000) is no longer correct post-split.
 - **Better Auth `baseURL`** (in `services/api/src/auth/config.ts`) and the `BETTER_AUTH_URL` env must agree. The `redirectURI` for providers is derived from `BETTER_AUTH_URL`.
 - **`trustedOrigins`** in Better Auth config must include the frontend origin (`http://localhost:3000`) so post-login redirects aren't rejected.
-- **Cookies** are scoped to the API origin by default. Cross-origin tRPC fetches from the app use `credentials: "include"` (set in `apps/app/src/trpc/{react,server}.ts`).
-- **RSC tRPC calls are HTTP.** There is no in-process caller between the app and the API. Don't try to use `createCaller` or `createHydrationHelpers` — they won't work cross-package.
+- **Cookies** are scoped to the API origin by default. Cross-origin tRPC fetches from the app use `credentials: "include"` (set in `apps/app/src/trpc/react.tsx`).
+- **All tRPC calls happen in the browser.** There is no RSC client in this workspace — `apps/app` is built with `output: "export"`. Don't reintroduce `src/trpc/server.ts` or `get-server-session.ts` server helpers.
 - **`packages/api` is types-only.** Do not add runtime dependencies or side-effect imports to it.
 - **Do not reintroduce** `src/app/api/auth/...` or `src/app/api/trpc/...` route handlers — those concerns now live in `services/api`.
