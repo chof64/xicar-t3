@@ -5,7 +5,10 @@
 		"noEmit": true,
 		"module": "ESNext",
 		"moduleResolution": "Bundler",
-		"types": ["node"]
+    "types": [
+      "node"
+    ],
+    "strictNullChecks": true
 	},
 	"include": ["src/**/*.ts"],
 	"exclude": ["node_modules"]
